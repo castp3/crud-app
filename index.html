@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>CRUD-APP</title>
+</head>
+
+<body>
+
+  <nav>
+    <button onclick="showSection('home')">Home</button>
+    <button onclick="showSection('formulario')">Formulário</button>
+    <button onclick="showSection('quemSomos')">Quem Somos</button>
+  </nav>
+
+
+  <section id="home" class="page-section">
+    <h1>Bem-vindo ao Carrinho de Compras</h1>
+    <p style="text-align:center; color:white;">Use o menu acima para navegar entre as páginas.</p>
+  </section>
+
+  <section id="formulario" class="page-section" style="display:none;">
+    <h1>Carrinho de Compras</h1>
+    <table>
+      <tr>
+        <td>
+          <form autocomplete="off" onsubmit="onFormSubmit()">
+            <div>
+              <label for="productCode">Código do Produto</label>
+              <input type="text" id="productCode" placeholder="Digite o id do seu produto"/>
+            </div>
+            <div>
+              <label for="product">Nome do Produto</label>
+              <input type="text" id="product" placeholder="Digite o nome do produto"/>
+            </div>
+            <div>
+              <label for="qty">Quantidade</label>
+              <input type="number" id="qty" placeholder="Digite a quantidade"/>
+            </div>
+            <div>
+              <label for="perPrice">Preço por unidade</label>
+              <input type="number" id="perPrice" placeholder="Digite o valor do produto"/>
+            </div>
+            <div class="form_action--button">
+              <input type="submit" value="Salvar" />
+              <input type="reset" value="Limpar" />
+            </div>
+          </form>
+        </td>
+        <td>
+          <table class="list" id="storeList">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Nome</th>
+                <th>Quantidade</th>
+                <th>Preço</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </section>
+
+  <section id="quemSomos" class="page-section" style="display:none;">
+    <h1>Quem Somos</h1>
+    <p style="color:white; text-align:center; max-width:600px; margin:auto;">
+      Somos uma equipe formada por eu mesmo (Pedro Castro) dedicada a criar exemplos de aplicações web simples com HTML, CSS e JavaScript puro. 
+      Este projeto mostra como usar CRUD em um carrinho de compras, com navegação entre páginas e design básico.
+    </p>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
